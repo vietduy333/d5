@@ -1,0 +1,103 @@
+# ANTIGRAVITY 3D MODEL SPECIFICATION: COCONUT DRINK CHARACTER
+## TÀI LIỆU ĐẶC TẢ KỸ THUẬT 3D - NHÂN VẬT QUẢ DỪA UỐNG NƯỚC (COCONUT DRINK)
+
+---
+
+## 1. MÔ TẢ TỔNG QUAN NHÂN VẬT (OVERVIEW)
+- **Tên Asset / Nhân vật**: Coconut Drink (Quả dừa tươi uống nước)
+- **Phong cách nghệ thuật (Art Style)**: Stylized Toon / Cartoon 3D (Không tả thực, khối tròn trịa, mềm mại, viền phẳng, không bóng đổ cứng/mềm, không ambient occlusion nướng).
+- **Mô tả cấu tạo**:
+  - **Thân chính**: Một quả dừa tươi hình cầu hơi bẹt ở đáy để đứng vững, vỏ màu xanh lá cây đặc trưng.
+  - **Miệng dừa**: Mặt cắt gợn sóng (wavy rim) màu vàng kem nhạt, lộ ra phần cùi dừa/lòng trong màu trắng tinh khiết.
+  - **Ống hút (Straw)**: Ống hút cong hình chữ L màu đỏ san hô (coral red), cắm nghiêng từ lòng dừa hướng về phía trước bên trái.
+  - **Ô dù cocktail (Umbrella)**: Một chiếc dù giấy nhỏ màu vàng tươi, xòe nếp gấp nan dù, gắn trên cán tăm gỗ cắm nghiêng về phía bên phải.
+
+---
+
+## 2. THÔNG SỐ TỌA ĐỘ & ĐỊNH VỊ (TRANSFORM & PIVOT COORDINATES)
+*Để đảm bảo nhân vật đặt chính xác trong môi trường 3D Engine của Antigravity:*
+
+- **Pivot Point (Gốc tọa độ đặt)**:
+  - `Pivot (0, 0, 0)`: Đặt chính xác tại **tâm đáy tiếp xúc** của quả dừa (Bottom Center, tiếp giáp mặt đất `Y = 0`).
+  - Không đặt Pivot ở trọng tâm hình học (Center of Mass) để tránh bị lún đất khi spawn.
+- **Hệ trục tọa độ (Coordinate System)**:
+  - **Trục Y (Y-Up)**: Hướng lên trên (Up Vector).
+  - **Trục Z (Z-Forward)**: Hướng chính diện (Front view nhìn trực diện vào trục +Z).
+  - **Trục X (X-Right)**: Hướng sang bên phải nhân vật.
+- **Vị trí & Góc xoay mặc định (Default Transform)**:
+  - Location: `X = 0.0, Y = 0.0, Z = 0.0` (Đặt trên Ground Plane `Y = 0`).
+  - Rotation: `Pitch = 0.0°, Yaw = 0.0°, Roll = 0.0°`.
+  - Scale: `1.0, 1.0, 1.0` (Uniform Scale).
+- **Kích thước bao (Bounding Box / Real-world Dimensions)**:
+  - Chiều rộng (X): ~1.15m (bao gồm cả độ vươn của ống hút và dù).
+  - Chiều sâu (Z): ~1.0m (độ tròn của quả dừa).
+  - Chiều cao (Y): ~1.35m (từ đáy đến đỉnh cong của ống hút/đỉnh dù).
+
+---
+
+## 3. THÔNG SỐ MÃ MÀU CHUẨN (COLOR PALETTE & MATERIALS)
+*Sử dụng vật liệu Unlit/Flat Toon Shader không đổ bóng:*
+
+| STT | Bộ phận / Part | Mã HEX | Mã RGB (0-255) | Tên Màu / Color Name | Ghi chú vật liệu |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Vỏ dừa chính** | `#68A832` | `RGB(104, 168, 50)` | Grass Green (Xanh lá dừa) | Matte Flat Toon, no specular |
+| 2 | **Vết cắt viền dừa** | `#EED192` | `RGB(238, 209, 146)`| Warm Cream Tan (Vàng kem) | Lớp vỏ cắt lượn sóng |
+| 3 | **Cơm dừa / Lòng** | `#FFFFFF` | `RGB(255, 255, 255)`| Pure White (Trắng tinh) | Mặt trong lòng dừa |
+| 4 | **Ống hút** | `#E05342` | `RGB(224, 83, 66)`  | Coral Red (Đỏ san hô) | Thân ống hút uốn cong |
+| 5 | **Tán ô dù giấy** | `#F1D45D` | `RGB(241, 212, 93)`  | Sunny Yellow (Vàng tươi) | Tán dù có nếp gấp |
+| 6 | **Thân cán dù** | `#9C7248` | `RGB(156, 114, 72)`  | Wooden Brown (Nâu gỗ) | Que tăm gỗ cắm xiên |
+
+---
+
+## 4. QUY TRÌNH CHỐNG VỠ HÌNH & TỐI ƯU HÓA TEXTURE (ANTI-PIXELATION & TEXEL DENSITY)
+*Áp dụng để model sắc nét khi render hoặc đưa vào Antigravity Engine:*
+
+- **Độ phân giải Texture (Texture Resolution)**:
+  - Sử dụng Map **2048x2048 (2K)** cho toàn bộ nhân vật (hoặc **1024x1024** nếu tối ưu mobile/web).
+- **UV Mapping & Texel Density**:
+  - Trải UV phẳng, không kéo giãn (Zero stretching).
+  - Tỉ lệ Texel Density đồng đều tối thiểu **10.24 px/cm** (hoặc 1024 px/m).
+  - Giữ khoảng cách lề UV (UV Padding / Margin) tối thiểu **16px** để tránh hiện tượng lem màu (Bleeding) khi MIP-mapping.
+  - Tận dụng đối xứng (Symmetry/Mirror) cho phần thân dừa nếu cần tối ưu diện tích UV, nhưng ưu tiên giữ UV riêng cho phần cắm ống hút & dù.
+- **Chế độ lọc ảnh (Texture Filtering)**:
+  - Thiết lập **Bilinear** hoặc **Trilinear** filtering.
+  - Bật **Anisotropic Filtering (x4 hoặc x8)** trong Engine để chống nhòe khi camera nhìn ở góc nghiêng.
+- **Texture Format**:
+  - Xuất file `.PNG` 8-bit không nén hoặc `.TGA`.
+  - Không nướng bóng đổ (No baked shadows/AO), giữ màu flat hoàn toàn.
+
+---
+
+## 5. CẤU TRÚC HÌNH HỌC & LƯỚI 3D (MESH & TOPOLOGY)
+- **Polycount Target**:
+  - Low-poly to Mid-poly: **~2,500 đến 4,500 Triangles** (Phù hợp cho game/interactive Antigravity).
+  - Phân bổ lưới:
+    - Quả dừa (Thân chính): Lưới tròn Quads đều (~1,200 tris). Đáy dừa có vòng lặp đều để giữ khối tròn dẹt.
+    - Viền cắt lượn sóng (Wavy Rim): Dựng Mesh có độ dày nhẹ (Bevel mỏng), tránh dùng Texture Alpha để viền sắc nét, không bị răng cưa.
+    - Ống hút: Lưới ống Cylinder 8-12 cạnh (smooth shading), cong mềm mại.
+    - Dù giấy: Tán dù 12-16 phân đoạn gấp khúc (creased folds), tăm dù là Cylinder 6-8 cạnh.
+- **Smoothing Groups / Hard Edges**:
+  - Toàn bộ thân dừa, ống hút: Smooth Shading (Normal góc mềm).
+  - Các nếp gấp của tán dù: Hard Edges theo đường nan dù để thể hiện nếp gấp giấy xếp đặc trưng.
+  - Viền lượn sóng: Hard Edge nhẹ ở phần mép cắt để khối rõ ràng.
+
+---
+
+## 6. HƯỚNG DẪN KIỂM TRA 6 HƯỚNG (6-VIEW REFERENCE CHECK)
+1. **Chính diện (Front - 0°)**: Ống hút cong sang bên trái, ô dù nghiêng về phía bên phải.
+2. **Góc 1/2 (Side Profile - 90°)**: Nhìn từ bên phải, thấy tán dù ở tiền cảnh, ống hút ở phía sau nghiêng qua trái.
+3. **Góc 3/4 (Three-quarters - 45°)**: Thấy độ sâu của khối, độ nghiêng của miệng dừa, ống hút vươn lên trước-trái.
+4. **Mặt sau (Back - 180°)**: Thấy mặt sau dừa, ô dù chuyển sang bên trái, ống hút chuyển sang bên phải.
+5. **Dưới lên (Bottom - Underneath)**: Đáy tròn xanh phẳng, không thấy ống hút/dù bị nhô qua đáy.
+6. **Trên xuống (Top-down)**: Nhìn rõ miệng tròn, lòng trắng, ống hút vươn góc trên-trái, ô dù xòe tròn góc trên-phải.
+
+---
+
+## 7. QUY CHUẨN XUẤT FILE (EXPORT STANDARDS FOR ANTIGRAVITY)
+- **Format**: `.FBX` (Binary, FBX 2018/2020) hoặc `.GLTF` / `.GLB`.
+- **Đơn vị (Scale Unit)**: Metric (Meters).
+- **Naming Convention**:
+  - Mesh: `SM_CoconutDrink_01`
+  - Material: `M_CoconutDrink_Toon`
+  - Texture: `T_CoconutDrink_BaseColor_01.png`
+- **Clean Scene**: Xóa toàn bộ camera, đèn, helper, dọn dẹp history, freeze transformations trước khi xuất.
